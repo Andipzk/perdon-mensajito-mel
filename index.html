@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo Siento Mucho ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .heart {
+            position: fixed;
+            color: #e74c3c;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 100;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .main-title {
+            font-size: 3em;
+            color: #2c3e50;
+            margin: 40px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .apology-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .interactive-button {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            margin: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .flower-garden {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .flower {
+            font-size: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+        }
+
+        .flower.bloomed {
+            filter: grayscale(0%);
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .memory-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .memory-box:hover {
+            transform: scale(1.05);
+        }
+
+        .hidden-message {
+            display: none;
+            background: #f8f9fa;
+            color: #2c3e50;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .personal-message {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .message-input {
+            width: 100%;
+            min-height: 120px;
+            border: 2px solid #e74c3c;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1.1em;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .message-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .counter {
+            font-size: 1.2em;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+
+        .completion-message {
+            display: none;
+            background: linear-gradient(45deg, #56ab2f, #a8e6cf);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            animation: celebration 1s ease;
+        }
+
+        @keyframes celebration {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: gold;
+            font-size: 20px;
+            pointer-events: none;
+            animation: sparkle 2s ease infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <h1 class="main-title">💖 Lo Siento Mucho 💖</h1>
+        
+        <div class="apology-card">
+            <h2>Sé que metí la pata...</h2>
+            <p style="font-size: 1.2em; margin: 20px 0; color: #555;">
+                Y quiero pedirte perdón de la manera más especial posible. 
+                Por favor, sigue el pequeño juego que hice para descubrir mi disculpa completa.
+            </p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="counter">Progreso de la disculpa: <span id="progress">0</span>/7</div>
+        </div>
+
+        <div class="apology-card">
+            <h3>🌸 Haz florecer este jardín de perdón 🌸</h3>
+            <p>Haz clic en cada flor para que florezca (como espero que florezca mi perdón)</p>
+            <div class="flower-garden">
+                <span class="flower" onclick="bloomFlower(this)">🌹</span>
+                <span class="flower" onclick="bloomFlower(this)">🌻</span>
+                <span class="flower" onclick="bloomFlower(this)">🌷</span>
+                <span class="flower" onclick="bloomFlower(this)">🌺</span>
+                <span class="flower" onclick="bloomFlower(this)">🌸</span>
+            </div>
+        </div>
+
+        <div class="apology-card">
+            <h3>🎁 Regalos de disculpa virtuales</h3>
+            <p>Haz clic en cada botón para recibir tu regalo</p>
+            <button class="interactive-button" onclick="giveGift(this, '🍫 Chocolates virtuales para ti')">🍫 Chocolates</button>
+            <button class="interactive-button" onclick="giveGift(this, '☕ Un café virtual preparado con amor')">☕ Café</button>
+            <button class="interactive-button" onclick="giveGift(this, '🎵 Tu canción favorita sonando en mi mente')">🎵 escuchar musica juntos</button>
+        </div>
+
+        <div class="memory-box" onclick="revealMemory(this)">
+            <h3>📝 Un recuerdo especial</h3>
+            <p>Haz clic aquí para recordar por qué eres tan importante para mí</p>
+            <div class="hidden-message">
+                quiero que sepas que realmente aprecio cada momento que hemos compartido juntos.
+                Eres una persona increíble y me duele haberte lastimado. quiero pedirte perdón de corazón.
+            </div>
+        </div>
+
+        <div class="apology-card">
+            <h3>💝 Promesas para el futuro</h3>
+            <button class="interactive-button" onclick="makePromise(this)">Prometo ser mejor</button>
+            <button class="interactive-button" onclick="makePromise(this)">Prometo escuchar más</button>
+            <button class="interactive-button" onclick="makePromise(this)">Prometo valorarte más</button>
+        </div>
+
+        <div class="completion-message" id="completionMessage">
+            <h2>🎉 ¡Gracias por seguir mi juego de la disculpa y de tomarte el tiempo de leer y seguir todo esto! 🎉</h2>
+            <p>porfabor escribe una respuesta a mi disculpa y mandalo como screenshot (como captura) a mi whatsapp.</p>
+        </div>
+
+        <div class="personal-message">
+            <h3>💌 Tu respuesta (opcional pero esperada con cariño):</h3>
+            <textarea 
+                class="message-input" 
+                placeholder="Aquí puedes escribir lo que sientes, si me perdonas, o cualquier cosa que quieras decirme. No presiono, pero me encantaría saber qué piensas..."
+                id="personalMessage"
+            ></textarea>
+            <br><br>
+            <button class="interactive-button" onclick="saveMessage()" style="background: linear-gradient(45deg, #e74c3c, #c0392b);">
+                💖 Enviar mi respuesta
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let progress = 0;
+        const totalSteps = 7;
+        let completedActions = new Set();
+
+        function updateProgress() {
+            progress = completedActions.size;
+            document.getElementById('progress').textContent = progress;
+            const percentage = (progress / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            
+            if (progress >= totalSteps) {
+                document.getElementById('completionMessage').style.display = 'block';
+                createCelebration();
+            }
+        }
+
+        function bloomFlower(flower) {
+            if (!flower.classList.contains('bloomed')) {
+                flower.classList.add('bloomed');
+                completedActions.add('flowers');
+                updateProgress();
+                createSparkle(flower);
+            }
+        }
+
+        function giveGift(button, message) {
+            if (!button.disabled) {
+                button.textContent = '✓ ' + message;
+                button.disabled = true;
+                button.style.background = 'linear-gradient(45deg, #27ae60, #2ecc71)';
+                completedActions.add('gift-' + button.textContent);
+                updateProgress();
+                createSparkle(button);
+            }
+        }
+
+        function revealMemory(box) {
+            const message = box.querySelector('.hidden-message');
+            if (message.style.display === 'none' || !message.style.display) {
+                message.style.display = 'block';
+                completedActions.add('memory');
+                updateProgress();
+                createSparkle(box);
+            }
+        }
+
+        function makePromise(button) {
+            if (!button.disabled) {
+                button.textContent = '✓ ' + button.textContent;
+                button.disabled = true;
+                button.style.background = 'linear-gradient(45deg, #8e44ad, #9b59b6)';
+                completedActions.add('promise-' + button.textContent);
+                updateProgress();
+                createSparkle(button);
+            }
+        }
+
+        function saveMessage() {
+            const message = document.getElementById('personalMessage').value;
+            if (message.trim()) {
+                alert('¡Gracias por tu respuesta! ❤️\n\nTu mensaje: "' + message + '"\n\nEspero que podamos arreglar las cosas. Te aprecio mucho.');
+                completedActions.add('message');
+                updateProgress();
+            } else {
+                alert('¿Podrías escribir algo? Me haría muy feliz saber qué piensas 🥺');
+            }
+        }
+
+        function createSparkle(element) {
+            const sparkle = document.createElement('span');
+            sparkle.innerHTML = '✨';
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * element.offsetWidth + 'px';
+            sparkle.style.top = Math.random() * element.offsetHeight + 'px';
+            element.style.position = 'relative';
+            element.appendChild(sparkle);
+            
+            setTimeout(() => {
+                if (sparkle.parentNode) {
+                    sparkle.parentNode.removeChild(sparkle);
+                }
+            }, 2000);
+        }
+
+        function createCelebration() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.className = 'heart';
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = '-50px';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animation = 'float 3s ease-in-out forwards';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+
+        // Crear corazones flotantes de fondo
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💕';
+            heart.className = 'heart';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            document.getElementById('floatingHearts').appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 7000);
+        }
+
+        // Crear corazones flotantes cada 3 segundos
+        setInterval(createFloatingHeart, 3000);
+        
+        // Crear algunos corazones iniciales
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createFloatingHeart, i * 1000);
+        }
+    </script>
+</body>
+</html>
